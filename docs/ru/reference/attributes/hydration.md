@@ -13,7 +13,7 @@
 | Cast | PROPERTY | `Cast(string $class, mixed ...$args)` |
 | <a id="datetimefrom"></a> DateTimeFrom | PROPERTY | `DateTimeFrom(?string $format = null, ?string $defaultTimezone = null, ?bool $preserveOffset = null, ?bool $strictMissingTimezone = null, ?bool $strictFormat = null, ?DateTimeInvalidBehavior $invalidBehavior = null)` |
 | <a id="datetimeto"></a> DateTimeTo | PROPERTY | `DateTimeTo(?string $format = null, ?string $timezone = null)` |
-| DefaultValue | PROPERTY | `DefaultValue(int\|float\|string\|bool\|array\|null $value = null, ?string $provider = null, array $when = [ValueState::Missing])` |
+| DefaultValue | PROPERTY | `DefaultValue(int\|float\|string\|bool\|array\|DefaultValueArgument\|null $value = DefaultValueArgument::Omitted, ?string $provider = null, array $when = [ValueState::Missing])` |
 | <a id="dtohydrate"></a> DtoHydrate | CLASS | `DtoHydrate(?NamingStrategy $namingStrategy = null, ?string $dateTimeFormat = null, ?string $dateTimeDefaultTimezone = null, ?bool $dateTimePreserveOffset = null, ?bool $dateTimeStrictMissingTimezone = null, ?bool $dateTimeStrictFormat = null, ?DateTimeInvalidBehavior $dateTimeInvalidBehavior = null, ?EmptyStringBehavior $emptyStringBehavior = null, ?ScalarPolicy $scalars = null)` |
 | <a id="dtohydrationprofile"></a> DtoHydrationProfile | CLASS | `DtoHydrationProfile(string $class)` |
 | <a id="dtoserializationprofile"></a> DtoSerializationProfile | CLASS | `DtoSerializationProfile(string $class)` |
@@ -208,9 +208,13 @@ public int $id;
 - `provider?: string` — класс `DefaultValueProviderInterface`, создаваемый без аргументов
 - `when: array = [ValueState::Missing]`
 
-Если `provider` не задан — используется `value`.
-Провайдер нужен, когда значение зависит от контекста или требует логики.
-Ненулевой `value` вместе с `provider` — ошибка конфигурации.
+При отсутствии ключа `#[DefaultValue(value: null)]` подставляет `null` в nullable-параметр
+конструктора, в том числе обязательный. Запись `#[DefaultValue(null)]` равнозначна.
+При заданном провайдере пропуск `value` и явный `value: null` приводят к вызову провайдера.
+Ненулевой литерал вместе с провайдером вызывает ошибку конфигурации.
+При совпадении `when` пустой `#[DefaultValue()]` и объявление только с `when` вызывают
+ошибку конфигурации. Конструктор различает пропуск и литеральный `null` с помощью
+служебного маркера `DefaultValueArgument::Omitted`.
 
 Provider применим к Missing/Null/Present. [Порядок и пример валидации
 найденного значения](../dto/defaults.md#section-9) находятся

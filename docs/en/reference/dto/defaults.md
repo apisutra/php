@@ -147,7 +147,10 @@ final class StatusDefault implements DefaultValueProviderInterface
 }
 ```
 
-For a simple value, use `#[DefaultValue]`.
+For a literal, pass its value explicitly. With `#[DefaultValue(value: null)] public ?string $note`
+a missing key supplies `null` even though the constructor requires an argument. Add
+`#[ForbidExplicitNull]` to reject an incoming `null` while accepting the default on omission.
+For a `string` field, a resulting `null` raises `null_not_allowed`.
 
 A provider with `when: [ValueState::Present]` can validate a found value and return
 it before Nested. To forbid null and validate list shape together, use one provider

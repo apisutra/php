@@ -112,6 +112,7 @@ $check($output['defaults'] === [
     'revision' => 0,
     'explicitAuthorName' => 'Редактор',
 ], 'нарушены правила missing/null/defaults или приоритет явного значения');
+$check($output['literalDefault'] === ['missingRevision' => null, 'presentRevision' => 0], 'искажён default ревизии');
 $check($output['httpError'] === ['failed' => true, 'status' => 404], 'не показан HTTP-отказ');
 $errors = $output['hydrationErrors'];
 $check(count($errors) === 17, 'пропущен сценарий некорректного ответа');

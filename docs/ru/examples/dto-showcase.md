@@ -48,6 +48,8 @@ php vendor/apisutra/php/docs/example/dto-showcase/run.php
 `wire` — JSON отправленного запроса, `fallback` — запасной ключ и defaults,
 `errors` — причины и пути ошибок.
 
+В Records SDK модель `RecordRevision` использует `#[DefaultValue(value: null)] public ?int $revision`. При пропуске ключа обязательный аргумент конструктора получает `null`. Переданный `0` сохраняется, а `#[ForbidExplicitNull]` отклоняет входной `null`. [Исполняемый пример](../../example/sdk/demo/RecordRevision.php)
+
 ## Варианты DTO и исходный JSON <a id="json-mapping"></a>
 
 [Учебный Records SDK](sdk.md) дополняет каталог механизмами 0.3: варианты на типе,

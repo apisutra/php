@@ -144,7 +144,10 @@ final class StatusDefault implements DefaultValueProviderInterface
 }
 ```
 
-Если достаточно простого значения — используйте `#[DefaultValue]`.
+Литерал передаётся явно. При `#[DefaultValue(value: null)] public ?string $note`
+отсутствующий ключ даёт `null`, даже если конструктор требует аргумент.
+Добавьте `#[ForbidExplicitNull]`, чтобы запретить входной `null` и разрешить подстановку при пропуске.
+Для поля типа `string` результирующий `null` вызывает `null_not_allowed`.
 
 Provider с `when: [ValueState::Present]` может проверить найденное значение
 и вернуть его перед `Nested`. Чтобы одновременно запретить null и проверить

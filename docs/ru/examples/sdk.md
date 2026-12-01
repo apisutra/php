@@ -80,6 +80,7 @@ php vendor/example/records-sdk/run.php
 | standalone | Отдельная гидратация готовых PHP-данных; варианты у корня JSON и `from()` небольшой атрибутной модели |
 | webhook | Та же модель из исходного JSON webhook, с конфигурацией гидратации клиента |
 | defaults | Запасной ID, отсутствующий/null заголовок, отсутствующая коллекция, nullable-дата, revision 0 и явное имя автора вместо default provider |
+| literalDefault | Обязательный nullable-параметр в [RecordRevision](../../example/sdk/demo/RecordRevision.php) получает `null` при отсутствии ревизии и сохраняет переданный `0`. |
 | httpError | `failed: true`, `status: 404` |
 | hydrationErrors | Семнадцать отказов: code/reason, путь DTO, sourcePath/kind и HTTP-статус 200; рядом reason/sourcePath того же тела на JSON-входе webhook |
 

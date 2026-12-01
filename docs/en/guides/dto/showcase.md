@@ -292,6 +292,7 @@ A cast boundary points to transformation input; the precise source may be unavai
 | Dictionaries, nested lists, unions, or nullable elements are needed | [ValueShape and strict scalars](../../reference/dto/scalars.md), [shapes](../../reference/dto/shapes.md); PHPDoc alone does not validate elements |
 | Unknown variants must be retained or skipped | [Typed fallback in the example SDK](../../examples/dto-showcase.md#json-mapping) or [KeepRaw / Skip](../../reference/dto/variants.md); KeepRaw requires a container for raw values |
 | A cast/provider creates nested DTOs itself | [HydrationContext](../../reference/dto/scope.md) passes current rules; ordinary Hydrator::default() loses them |
+| A missing key should supply `null` to a required nullable parameter | Use `#[DefaultValue(value: null)]`. Add `#[ForbidExplicitNull]` to reject an incoming `null`. |
 | A default depends on context or a found value needs checking | [DefaultValue providers and states](../../reference/dto/defaults.md#section-9); one provider can handle multiple states |
 | Application rules and field descriptions are needed | [Validate, Label, About](../../reference/attributes/hydration.md); validator setup is a [separate step](../../reference/client/validation.md) |
 

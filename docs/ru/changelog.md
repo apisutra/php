@@ -1,6 +1,10 @@
 <!-- languages --> <a href="../../CHANGELOG.md">English</a> · <a href="changelog.md">Русский</a> <!-- /languages -->
 # История изменений <a id="section-1"></a>
 
+## 0.4.1
+
+- Исправлен `#[DefaultValue(value: null)]` для nullable-полей DTO. Атрибут различает пропущенный литерал и явный `null`. Через Reflection у первого параметра конструктора виден служебный enum `DefaultValueArgument` со значением по умолчанию `Omitted`. Свойство `value` теперь объявлено отдельно от параметра.
+
 ## 0.4.0
 
 - Добавлен opt-in прогресс sync/async HTTP: trace и счётчики на попытку, изоляция ошибок callback, проверка capability и защищённые внешние URL. Штатные fake принимают опцию без событий.

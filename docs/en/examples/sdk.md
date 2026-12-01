@@ -75,6 +75,7 @@ The output is formatted JSON with eight sections:
 | standalone | Separate hydration of existing PHP data; variants at the JSON root and the small attribute-only model's `from()` |
 | webhook | The same model from the original webhook JSON, using the client's hydration configuration |
 | defaults | Fallback ID, missing/null title, absent collection, nullable date, revision 0 and an explicit author name overriding its default provider |
+| literalDefault | The required nullable parameter in [RecordRevision](../../example/sdk/demo/RecordRevision.php) receives `null` for a missing revision and keeps the supplied `0`. |
 | httpError | `failed: true`, `status: 404` |
 | hydrationErrors | Seventeen failures: code/reason, DTO path, sourcePath/kind and HTTP status 200; alongside reason/sourcePath for the same body at the webhook JSON entry point |
 

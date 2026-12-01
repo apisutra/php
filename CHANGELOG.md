@@ -1,6 +1,10 @@
 <!-- languages --> <a href="CHANGELOG.md">English</a> · <a href="docs/ru/changelog.md">Русский</a> <!-- /languages -->
 # Changelog <a id="section-1"></a>
 
+## 0.4.1
+
+- Fixed `#[DefaultValue(value: null)]` for nullable DTO fields. The attribute now distinguishes an omitted literal from an explicit `null`. For Reflection consumers, the first constructor parameter includes the internal `DefaultValueArgument` enum and defaults to its `Omitted` case. The `value` property is now declared separately from the parameter.
+
 ## 0.4.0
 
 - Add opt-in transfer progress for sync/async HTTP with per-attempt trace and byte counters, isolated callback failures, capability checks and support for protected external URLs. Built-in fakes accept the option without events.

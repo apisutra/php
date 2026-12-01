@@ -8,6 +8,7 @@ use ApiSutra\Testing\MockResponse;
 use ApiSutra\Transport\MockTransport;
 use Example\Records\AttributeExample\RecordDto;
 use Example\Records\Config\ClientConfigFactory;
+use Example\Records\Demo\RecordRevision;
 use Example\Records\DemoClient;
 use Example\Records\Resources\Records\Get\Dto\AttachmentDto;
 use Example\Records\Resources\Records\Get\GetRecordRequest;
@@ -20,6 +21,7 @@ use function Example\Records\Demo\describeDefaults;
 use function Example\Records\Demo\describeRecord;
 
 require __DIR__ . '/bootstrap.php';
+require_once __DIR__ . '/demo/RecordRevision.php';
 require_once __DIR__ . '/demo/hydration-errors.php';
 require_once __DIR__ . '/demo/output.php';
 
@@ -97,6 +99,10 @@ echo json_encode([
         'sameData' => $webhook->data->toArray() === $serialized,
     ],
     'defaults' => describeDefaults($fallback, $nullTitle),
+    'literalDefault' => [
+        'missingRevision' => RecordRevision::from($success['data'])->revision,
+        'presentRevision' => RecordRevision::from($fallbackSource)->revision,
+    ],
     'httpError' => ['failed' => $error->isFailed(), 'status' => $error->errorStatus()],
     'hydrationErrors' => $diagnostics,
 ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . PHP_EOL;

@@ -22,8 +22,8 @@
       },
       "reviewed": {
         "ru": {
-          "source_sha256": "5b4ebcd35d673384f1af363ee9876995b5c5419f1c4bc2547c939e16ab9b5dc7",
-          "translation_sha256": "3059ae3f0de39b855c0ebddd0abb3167a54cd776931c6e8a377737dd1e5dcbd4"
+          "source_sha256": "6e550dd600181f05b8185b45af00741fd3430a53e68b77b4f143b2041e018d0f",
+          "translation_sha256": "6de62611220ee991568d53dbd1f2ef158dffb54730d2dae66dc5a97f9302e80b"
         }
       }
     },
@@ -322,8 +322,8 @@
       },
       "reviewed": {
         "ru": {
-          "source_sha256": "bac192b016b380d2ae412b295a8cc2bf368936777bf67297bdf21d2e844d7308",
-          "translation_sha256": "d1bf501843ed17be5b384dbb005b262e89eaa587f532d98a08da348935e57a52"
+          "source_sha256": "a2045cce8bd70362bba9d8714342cf8c3b513275332b8f043575a63c1b7aee19",
+          "translation_sha256": "ad04b7be6770daa7a6eb00b06fdc34ab7751a0f982a4ee1761cd3cb487c5565f"
         }
       }
     },
@@ -382,8 +382,8 @@
       },
       "reviewed": {
         "ru": {
-          "source_sha256": "ca48c22cb263584843a96945a4bcd5563bd9370ae66d1de99bf8d3cabeeb62cd",
-          "translation_sha256": "1a449f891c4b896ae9c5f22c09fddda6bf4b8e99b3280ae59f366e558b799bae"
+          "source_sha256": "dcca3759753c6901e9858acded9dc134db28a01dfd6b37e3ef4972d5a2a60955",
+          "translation_sha256": "c94c3b718e37f8ac2ba7e7f32a1b9b89d5b984e147cb765ccc7eaa94c741d091"
         }
       }
     },
@@ -697,8 +697,8 @@
       },
       "reviewed": {
         "ru": {
-          "source_sha256": "07768e458152b1f8015a20ea30f373e2a79eaad023c7c462f026a7d41a709aa2",
-          "translation_sha256": "1f5e3a9aedeccfe0d3947d81c7fe6a01b4ef56b92bc5eb7eb4394a4cfafa6689"
+          "source_sha256": "1994dd8e046f40ad902f3b2cd9e9014b714048222c89788e7719939985265879",
+          "translation_sha256": "3ce326f584c23a551e4bf6475da1edfb856b9fc77a964bcddc3e111d659ed95f"
         }
       }
     },
@@ -1057,8 +1057,8 @@
       },
       "reviewed": {
         "ru": {
-          "source_sha256": "14b659e2e4891a267c59d295c1b7ed79b7e60dbf73f65b00850f48e010f20b35",
-          "translation_sha256": "e9137ed151589cd68e4354004cd5f195ba9fe806f4594769aa5e8307f9e5cfdf"
+          "source_sha256": "79f659ecd23633b61a2ea665f061131731d8278c642c9819f53526284850e2fe",
+          "translation_sha256": "ee13ff5acaa6b8f0fa4c50a7de64141a347ba3a172cc6884167c639ed94d8ebb"
         }
       }
     },
@@ -1402,8 +1402,8 @@
       },
       "reviewed": {
         "ru": {
-          "source_sha256": "c1078fdba111c85e050b7e53db9f734092ec2b9f04b212c5c420a027aaf6a2eb",
-          "translation_sha256": "2bfbc65b35282cda1cb01b575753053a0561fd9aab890ec6f5e20d2238c6073b"
+          "source_sha256": "a09bc16f6da6b8d9aa7de173e07e680253abdda1825009a65aae5e732eda80c1",
+          "translation_sha256": "81155fbe7909c659d06839f763ee04be1de50c97a22cde477810647b9dad5949"
         }
       }
     },

@@ -545,7 +545,7 @@
           "return": "",
           "parameters": {
             "value": {
-              "type": "array|string|int|float|bool|null",
+              "type": "ApiSutra\\Enums\\DataTransfer\\DefaultValueArgument|array|string|int|float|bool|null",
               "optional": true,
               "variadic": false
             },
@@ -562,7 +562,7 @@
           }
         }
       },
-      "constructor_source": "DefaultValue(int|float|string|bool|array|null $value = null, ?string $provider = null, array $when = [ValueState::Missing])",
+      "constructor_source": "DefaultValue(int|float|string|bool|array|DefaultValueArgument|null $value = DefaultValueArgument::Omitted, ?string $provider = null, array $when = [ValueState::Missing])",
       "source": "src/Attributes/DataTransfer/DefaultValue.php",
       "signature_doc": "reference/attributes/hydration"
     },

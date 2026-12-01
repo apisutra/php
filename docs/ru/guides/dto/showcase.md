@@ -292,6 +292,7 @@ Boundary у cast указывает вход преобразования; дл�
 | Нужны словари, вложенные списки, union или допустимый null элемента | [ValueShape и строгие скаляры](../../reference/dto/scalars.md), [формы](../../reference/dto/shapes.md); PHPDoc сам не валидирует элементы |
 | Неизвестные варианты надо сохранять или пропускать | [Типизированный fallback в учебном SDK](../../examples/dto-showcase.md#json-mapping) или [KeepRaw / Skip](../../reference/dto/variants.md); KeepRaw требует контейнера для raw-значений |
 | Cast/provider сам создаёт вложенные DTO | [HydrationContext](../../reference/dto/scope.md) передаёт текущие правила; простой Hydrator::default() их теряет |
+| Пропуск ключа должен дать `null` обязательному nullable-параметру | Укажите `#[DefaultValue(value: null)]`. Добавьте `#[ForbidExplicitNull]`, чтобы отклонять входной `null`. |
 | Default зависит от контекста или нужна проверка найденного значения | [DefaultValue provider и состояния](../../reference/dto/defaults.md#section-9); один provider может обработать несколько состояний |
 | Нужны прикладные правила и описание смысла поля | [Validate, Label, About](../../reference/attributes/hydration.md); подключение валидатора — [отдельный шаг](../../reference/client/validation.md) |
 

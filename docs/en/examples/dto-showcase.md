@@ -39,6 +39,8 @@ Network access and API keys are unnecessary: MockTransport records requests and 
 
 Output format: `dto` contains values and types through observable properties; `dx` is toArray(); `wire` is the sent request's JSON; `fallback` shows the fallback key and defaults; `errors` contains error reasons and paths.
 
+The Records SDK also demonstrates a literal null default. In `RecordRevision`, `#[DefaultValue(value: null)] public ?int $revision` fills a required constructor argument when the key is missing. A supplied `0` is preserved and `#[ForbidExplicitNull]` rejects an incoming `null`. [Runnable example](../../example/sdk/demo/RecordRevision.php)
+
 ## DTO variants and original JSON <a id="json-mapping"></a>
 
 The [example Records SDK](sdk.md) adds the 0.3 mechanisms to this catalog: variants on a type,

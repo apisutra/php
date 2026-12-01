@@ -13,7 +13,7 @@ attribute is allowed. Behavior and priorities are covered in the topic links bel
 | Cast | PROPERTY | `Cast(string $class, mixed ...$args)` |
 | <a id="datetimefrom"></a> `DateTimeFrom` | PROPERTY | `DateTimeFrom(?string $format = null, ?string $defaultTimezone = null, ?bool $preserveOffset = null, ?bool $strictMissingTimezone = null, ?bool $strictFormat = null, ?DateTimeInvalidBehavior $invalidBehavior = null)` |
 | <a id="datetimeto"></a> `DateTimeTo` | PROPERTY | `DateTimeTo(?string $format = null, ?string $timezone = null)` |
-| DefaultValue | PROPERTY | `DefaultValue(int\|float\|string\|bool\|array\|null $value = null, ?string $provider = null, array $when = [ValueState::Missing])` |
+| DefaultValue | PROPERTY | `DefaultValue(int\|float\|string\|bool\|array\|DefaultValueArgument\|null $value = DefaultValueArgument::Omitted, ?string $provider = null, array $when = [ValueState::Missing])` |
 | <a id="dtohydrate"></a> DtoHydrate | CLASS | `DtoHydrate(?NamingStrategy $namingStrategy = null, ?string $dateTimeFormat = null, ?string $dateTimeDefaultTimezone = null, ?bool $dateTimePreserveOffset = null, ?bool $dateTimeStrictMissingTimezone = null, ?bool $dateTimeStrictFormat = null, ?DateTimeInvalidBehavior $dateTimeInvalidBehavior = null, ?EmptyStringBehavior $emptyStringBehavior = null, ?ScalarPolicy $scalars = null)` |
 | <a id="dtohydrationprofile"></a> DtoHydrationProfile | CLASS | `DtoHydrationProfile(string $class)` |
 | <a id="dtoserializationprofile"></a> DtoSerializationProfile | CLASS | `DtoSerializationProfile(string $class)` |
@@ -205,8 +205,13 @@ and Cast/Nested ordering.
 - `provider?: string` — `DefaultValueProviderInterface` class constructed without arguments.
 - `when: array = [ValueState::Missing]`
 
-Without provider, value is used. Use a provider when the value depends on context or
-requires logic. A non-null value together with provider is a configuration error.
+When the key is missing, `#[DefaultValue(value: null)]` supplies `null` to a nullable
+constructor parameter, including a parameter without a PHP default. `#[DefaultValue(null)]`
+is equivalent. With a provider, omitting `value` or specifying `value: null` calls the
+provider. A non-null literal together with a provider is a configuration error.
+If the input state matches `when`, `#[DefaultValue()]` and a declaration with only `when` raise a
+configuration error. The constructor uses the internal `DefaultValueArgument::Omitted`
+marker to distinguish an omitted argument from a literal `null`.
 
 Providers apply to Missing/Null/Present. The defaults contract contains
 [ordering and a present-value validation example](../dto/defaults.md#section-9).

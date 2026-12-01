@@ -326,14 +326,14 @@ final readonly class HydrationFieldExecutor
         array $source,
         HydrationScope $scope,
     ): mixed {
-        if ($default->value !== null && $default->provider !== null) {
-            throw new ConfigurationException(new Message('serialization.defaultvalue_cannot_specify_both_value_and_provider'));
-        }
-        if ($default->value === null && $default->provider === null) {
-            throw new ConfigurationException(new Message('serialization.defaultvalue_must_specify_value_or_provider'));
-        }
         if ($default->provider === null) {
+            if (!$default->hasLiteralValue()) {
+                throw new ConfigurationException(new Message('serialization.defaultvalue_must_specify_value_or_provider'));
+            }
             return $default->value;
+        }
+        if ($default->value !== null) {
+            throw new ConfigurationException(new Message('serialization.defaultvalue_cannot_specify_both_value_and_provider'));
         }
         if (
             !class_exists($default->provider)
